@@ -1,6 +1,8 @@
 #pragma once
 #ifndef PROJECTILE_H
 #define PROJECTILE_H
+#include <utility>  
+#include <vector>
 
 class Projectile {
 private:
@@ -8,7 +10,7 @@ private:
     double initial_speed;     // v0 (м/с)
     double launch_angle_deg;  // alpha (градусы)
     double mass_kg;           // m (кг)
-    const double G = 9.81;    // Ускорение свободного падения
+    double G = 9.81;    // Ускорение свободного падения
 
     // --- OUTPUTS (Расчетные результаты) ---
     // Здесь добавьте три поля, которые мы ищем:
@@ -18,6 +20,8 @@ private:
 
     double v0x;
     double v0y;
+
+    std::vector<std::pair<double, double>> trajectory_points;
 
 public:
     // 1. Конструктор для инициализации
@@ -31,7 +35,21 @@ public:
     double getRange() const { return max_range; }
     double getTotalTime() const { return total_time; }
 
+    static double findInitialSpeed(double range_m, double angle_deg);
+
+	static double findLaunchAngle(double range_m, double v0);
+
+	static double findRangeAtTime(double v0, double angle_deg, double time_s);
+
+    static double findHeightAtTime(double v0, double angle_deg, double time_s);
+
+	static std::pair<double, double> findTimeForHeight(double v0, double angle_deg, double height_m);
+
+    static std::pair<double, double> findAngleForRange(double v0, double range_m);
+
     // (Сеттеры для v0, alpha, mass мы добавим позже для гибкости)
+
+    const std::vector<std::pair<double, double>>& getTrajectoryPoints() const { return trajectory_points; }
 };
 
 #endif // PROJECTILE_H
